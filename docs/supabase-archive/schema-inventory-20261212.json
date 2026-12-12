@@ -1,0 +1,1068 @@
+{
+  "tables": [
+    {
+      "rls": true,
+      "name": "admin_audit_logs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "not_null": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "actor_id",
+          "type": "uuid",
+          "not_null": false
+        },
+        {
+          "name": "actor_name",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "target",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "details",
+          "type": "jsonb",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "admin_audit_logs_category_idx",
+        "admin_audit_logs_created_idx",
+        "admin_audit_logs_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "admin_audit_logs_actor_id_fkey",
+          "type": "f"
+        },
+        {
+          "name": "admin_audit_logs_category_check",
+          "type": "c"
+        },
+        {
+          "name": "admin_audit_logs_pkey",
+          "type": "p"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "bar_settings",
+      "columns": [
+        {
+          "name": "id",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "queue_open",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "round_limit",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "round_started_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "next_round_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "require_night_code",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "night_code",
+          "type": "text",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "bar_settings_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "bar_settings_id_check",
+          "type": "c"
+        },
+        {
+          "name": "bar_settings_message_check",
+          "type": "c"
+        },
+        {
+          "name": "bar_settings_night_code_check",
+          "type": "c"
+        },
+        {
+          "name": "bar_settings_pkey",
+          "type": "p"
+        },
+        {
+          "name": "bar_settings_round_limit_check",
+          "type": "c"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "catalog_codes",
+      "columns": [
+        {
+          "name": "code",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "artist",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "catalog_codes_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "catalog_codes_pkey",
+          "type": "p"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "music_profiles",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "not_null": true
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "source_display_name",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "top_tracks",
+          "type": "jsonb",
+          "not_null": true
+        },
+        {
+          "name": "top_artists",
+          "type": "jsonb",
+          "not_null": true
+        },
+        {
+          "name": "recent_tracks",
+          "type": "jsonb",
+          "not_null": true
+        },
+        {
+          "name": "synced_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "music_profiles_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "music_profiles_pkey",
+          "type": "p"
+        },
+        {
+          "name": "music_profiles_source_check",
+          "type": "c"
+        },
+        {
+          "name": "music_profiles_source_display_name_check",
+          "type": "c"
+        },
+        {
+          "name": "music_profiles_user_id_fkey",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "profiles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "not_null": true
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "not_null": false
+        },
+        {
+          "name": "avatar_url",
+          "type": "text",
+          "not_null": false
+        },
+        {
+          "name": "data_consent_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "data_consent_version",
+          "type": "text",
+          "not_null": false
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "profiles_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "profiles_avatar_url_len",
+          "type": "c"
+        },
+        {
+          "name": "profiles_birth_date_range",
+          "type": "c"
+        },
+        {
+          "name": "profiles_data_consent_version_len",
+          "type": "c"
+        },
+        {
+          "name": "profiles_display_name_check",
+          "type": "c"
+        },
+        {
+          "name": "profiles_id_fkey",
+          "type": "f"
+        },
+        {
+          "name": "profiles_pkey",
+          "type": "p"
+        },
+        {
+          "name": "profiles_role_check",
+          "type": "c"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "site_features",
+      "columns": [
+        {
+          "name": "id",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "discovery",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "favorites",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "favorites_sync",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "popularity",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "spotify",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "deezer",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "auth_public",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "requests",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "staff_panel",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "page_evento",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "page_o_bar",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "page_cartaz",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "theme",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "analytics",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "request_mode",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "auth_providers",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "palette",
+          "type": "jsonb",
+          "not_null": true
+        },
+        {
+          "name": "manager_panel",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "default_theme",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "site_notice",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "popular_limit",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "pending_expire_minutes",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "max_pending_per_user",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "max_pending_total",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "write_limit_per_minute",
+          "type": "integer",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "site_features_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "site_features_auth_providers_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_default_theme_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_id_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_max_pending_total_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_max_pending_user_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_pending_expire_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_pkey",
+          "type": "p"
+        },
+        {
+          "name": "site_features_popular_limit_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_request_mode_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_site_notice_check",
+          "type": "c"
+        },
+        {
+          "name": "site_features_write_limit_check",
+          "type": "c"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "song_interactions",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "not_null": true
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "first_open_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "favorited",
+          "type": "boolean",
+          "not_null": true
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "song_interactions_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "song_interactions_code_fkey",
+          "type": "f"
+        },
+        {
+          "name": "song_interactions_pkey",
+          "type": "p"
+        },
+        {
+          "name": "song_interactions_user_id_fkey",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "song_requests",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "not_null": true
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "not_null": false
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "artist",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "customer_name",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "customer_phone",
+          "type": "text",
+          "not_null": false
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "played_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "cancelled_at",
+          "type": "timestamp with time zone",
+          "not_null": false
+        },
+        {
+          "name": "ticket",
+          "type": "uuid",
+          "not_null": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "not_null": false
+        }
+      ],
+      "indexes": [
+        "song_requests_pkey",
+        "song_requests_played_idx",
+        "song_requests_status_idx",
+        "song_requests_ticket_key",
+        "song_requests_user_idx"
+      ],
+      "constraints": [
+        {
+          "name": "song_requests_code_fkey",
+          "type": "f"
+        },
+        {
+          "name": "song_requests_created_by_fkey",
+          "type": "f"
+        },
+        {
+          "name": "song_requests_customer_name_check",
+          "type": "c"
+        },
+        {
+          "name": "song_requests_customer_phone_check",
+          "type": "c"
+        },
+        {
+          "name": "song_requests_pkey",
+          "type": "p"
+        },
+        {
+          "name": "song_requests_status_check",
+          "type": "c"
+        },
+        {
+          "name": "song_requests_ticket_key",
+          "type": "u"
+        },
+        {
+          "name": "song_requests_user_id_fkey",
+          "type": "f"
+        }
+      ]
+    },
+    {
+      "rls": true,
+      "name": "staff",
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "not_null": true
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "not_null": true
+        }
+      ],
+      "indexes": [
+        "staff_pkey"
+      ],
+      "constraints": [
+        {
+          "name": "staff_pkey",
+          "type": "p"
+        },
+        {
+          "name": "staff_role_check",
+          "type": "c"
+        },
+        {
+          "name": "staff_user_id_fkey",
+          "type": "f"
+        }
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "name": "music_profiles_select_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "music_profiles",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "profiles_select_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "schema": "public",
+      "command": "SELECT"
+    },
+    {
+      "name": "profiles_update_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "profiles",
+      "schema": "public",
+      "command": "UPDATE"
+    },
+    {
+      "name": "avatars_delete_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "objects",
+      "schema": "storage",
+      "command": "DELETE"
+    },
+    {
+      "name": "avatars_insert_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "objects",
+      "schema": "storage",
+      "command": "INSERT"
+    },
+    {
+      "name": "avatars_select_public",
+      "roles": [
+        "public"
+      ],
+      "table": "objects",
+      "schema": "storage",
+      "command": "SELECT"
+    },
+    {
+      "name": "avatars_update_own",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "objects",
+      "schema": "storage",
+      "command": "UPDATE"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "on_auth_user_saved",
+      "table": "users",
+      "schema": "auth"
+    },
+    {
+      "name": "profiles_touch_updated_at",
+      "table": "profiles",
+      "schema": "public"
+    },
+    {
+      "name": "enforce_bucket_name_length_trigger",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "enforce_versioning_status_transition",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_active_lifecycle_states",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_bucket_control_insert",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_bucket_control_update",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_bucket_control_update_role",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_buckets_delete",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "wake_lifecycle_on_policy_write",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "wake_lifecycle_on_versioning_enable",
+      "table": "buckets",
+      "schema": "storage"
+    },
+    {
+      "name": "protect_objects_delete",
+      "table": "objects",
+      "schema": "storage"
+    },
+    {
+      "name": "update_objects_updated_at",
+      "table": "objects",
+      "schema": "storage"
+    }
+  ],
+  "functions": [
+    {
+      "args": "",
+      "name": "admin_db_overview",
+      "security_definer": true
+    },
+    {
+      "args": "p_table text, p_search text, p_limit integer, p_offset integer",
+      "name": "admin_inspect_table",
+      "security_definer": true
+    },
+    {
+      "args": "p_category text, p_search text, p_limit integer, p_offset integer",
+      "name": "admin_list_audit_logs",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "admin_list_profiles",
+      "security_definer": true
+    },
+    {
+      "args": "p_status text, p_search text, p_origin text, p_limit integer, p_offset integer",
+      "name": "admin_list_requests",
+      "security_definer": true
+    },
+    {
+      "args": "p_search text, p_role text, p_limit integer, p_offset integer",
+      "name": "admin_list_users",
+      "security_definer": true
+    },
+    {
+      "args": "p_user_id uuid, p_role text",
+      "name": "admin_set_profile_role",
+      "security_definer": true
+    },
+    {
+      "args": "p_default_theme text, p_site_notice text, p_popular_limit integer, p_pending_expire_minutes integer, p_max_pending_per_user integer, p_max_pending_total integer, p_write_limit_per_minute integer",
+      "name": "admin_set_runtime_params",
+      "security_definer": true
+    },
+    {
+      "args": "p_user_id uuid, p_role text, p_staff_name text",
+      "name": "admin_update_user_access",
+      "security_definer": true
+    },
+    {
+      "args": "p_code text, p_name text, p_phone text, p_night_code text",
+      "name": "create_song_request",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "get_my_phone",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "get_my_requests",
+      "security_definer": true
+    },
+    {
+      "args": "p_limit integer",
+      "name": "get_popular_songs",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "get_public_queue",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "get_site_features",
+      "security_definer": true
+    },
+    {
+      "args": "p_ticket uuid",
+      "name": "get_ticket_status",
+      "security_definer": true
+    },
+    {
+      "args": "p_from timestamp with time zone, p_to timestamp with time zone",
+      "name": "owner_metrics",
+      "security_definer": true
+    },
+    {
+      "args": "p_code text",
+      "name": "record_song_open",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "rls_auto_enable",
+      "security_definer": true
+    },
+    {
+      "args": "p_phone text",
+      "name": "set_my_phone",
+      "security_definer": true
+    },
+    {
+      "args": "p_discovery boolean, p_favorites boolean, p_favorites_sync boolean, p_popularity boolean, p_spotify boolean, p_deezer boolean, p_auth_public boolean, p_requests boolean, p_staff_panel boolean, p_page_evento boolean, p_page_o_bar boolean, p_page_cartaz boolean, p_theme boolean, p_analytics boolean, p_request_mode text, p_auth_providers text, p_manager_panel boolean",
+      "name": "set_site_features",
+      "security_definer": true
+    },
+    {
+      "args": "p_palette jsonb",
+      "name": "set_site_palette",
+      "security_definer": true
+    },
+    {
+      "args": "p_code text, p_active boolean",
+      "name": "set_song_favorite",
+      "security_definer": true
+    },
+    {
+      "args": "p_user uuid",
+      "name": "spotify_disconnect",
+      "security_definer": true
+    },
+    {
+      "args": "p_user uuid",
+      "name": "spotify_get_connection",
+      "security_definer": true
+    },
+    {
+      "args": "p_user uuid, p_refresh_token text",
+      "name": "spotify_rotate_token",
+      "security_definer": true
+    },
+    {
+      "args": "p_user uuid, p_spotify_user_id text, p_refresh_token text, p_scopes text",
+      "name": "spotify_save_connection",
+      "security_definer": true
+    },
+    {
+      "args": "p_user uuid, p_display_name text, p_top_tracks jsonb, p_top_artists jsonb, p_recent_tracks jsonb",
+      "name": "spotify_save_profile",
+      "security_definer": true
+    },
+    {
+      "args": "p_code text, p_name text, p_ticket uuid",
+      "name": "staff_add_request",
+      "security_definer": true
+    },
+    {
+      "args": "p_id bigint",
+      "name": "staff_cancel",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "staff_get_night_code",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "staff_get_settings",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "staff_list_played",
+      "security_definer": true
+    },
+    {
+      "args": "p_search text",
+      "name": "staff_list_requests",
+      "security_definer": true
+    },
+    {
+      "args": "p_id bigint",
+      "name": "staff_mark_paid",
+      "security_definer": true
+    },
+    {
+      "args": "p_id bigint",
+      "name": "staff_mark_played",
+      "security_definer": true
+    },
+    {
+      "args": "p_required boolean, p_code text",
+      "name": "staff_set_night_code",
+      "security_definer": true
+    },
+    {
+      "args": "p_queue_open boolean, p_round_limit integer, p_next_round_at timestamp with time zone, p_message text, p_new_round boolean",
+      "name": "staff_update_settings",
+      "security_definer": true
+    },
+    {
+      "args": "",
+      "name": "staff_whoami",
+      "security_definer": true
+    },
+    {
+      "args": "p_codes jsonb",
+      "name": "sync_catalog_codes",
+      "security_definer": true
+    },
+    {
+      "args": "p_codes text[]",
+      "name": "sync_my_favorites",
+      "security_definer": true
+    }
+  ]
+}
